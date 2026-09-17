@@ -26,7 +26,12 @@ dictionaries:
   active: true
 show_romanization: true
 right_to_left: false
-parser_type: japanese
+# Sudachi is the preferred parser (it handles readings and compound
+# words better and is faster); the MeCab parser is kept as the fallback
+# for machines where sudachipy isn't installed, so this language always
+# stays loadable.
+parser_type: japanese_sudachi
+parser_type_fallback: japanese
 character_substitutions: ´='|`='|’='|‘='|...=…|..=‥
 split_sentences: .!?。？！
 split_sentence_exceptions: ..|→.|、.|...|「.|〜.|○○○.|『.|』.|㌶.|.....|‐.|℡.|①.|②.|③.|・・・
