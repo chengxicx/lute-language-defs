@@ -59,7 +59,7 @@ class TestVerifyFiles(unittest.TestCase):
         thisdir = os.path.dirname(__file__)
         storyglob = os.path.join(thisdir, "**", "*.txt")
         example_story_glob = f"{storyglob}.example"
-        for filename in (glob(storyglob) + glob(example_story_glob)):
+        for filename in glob(storyglob) + glob(example_story_glob):
             print(filename)
             with open(filename, "r", encoding="utf-8") as f:
                 content = f.read()
@@ -70,6 +70,7 @@ class TestVerifyFiles(unittest.TestCase):
                 if src != "":
                     msg = f"invalid source_url {src} in file {filename}"
                     self.assertTrue(_is_valid_url(src), msg)
+
 
 if __name__ == "__main__":
     unittest.main()
